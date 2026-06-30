@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Çatışma Yönetimi — Sınav Notları</title>
+<style>
+  :root{
+    --paper:#f6f4ee;
+    --ink:#1f2328;
+    --muted:#5b6470;
+    --line:#dcd7cb;
+    --somalia:#9c6b3f;
+    --somalia-soft:#f3e9dd;
+    --syria:#3d6b6e;
+    --syria-soft:#e2ecec;
+    --key:#b03a2e;
+    --key-soft:#fbeae7;
+    --tr:#6b7280;
+    --tr-bg:#efece4;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:17px;
+    line-height:1.65;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px 80px;}
+
+  header.top{
+    padding:30px 0 18px;
+    border-bottom:2px solid var(--ink);
+    margin-bottom:6px;
+  }
+  header.top .eyebrow{
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--muted);font-weight:600;margin:0 0 6px;
+  }
+  header.top h1{
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:30px;line-height:1.15;margin:0;font-weight:700;
+  }
+  header.top p.note{
+    margin:10px 0 0;font-size:14px;color:var(--muted);
+  }
+
+  /* sticky jump nav */
+  nav.jump{
+    position:sticky;top:0;z-index:10;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+    display:flex;gap:8px;flex-wrap:wrap;
+    padding:10px 0;margin-bottom:24px;
+  }
+  nav.jump a{
+    flex:1 1 auto;text-align:center;
+    text-decoration:none;color:var(--ink);
+    font-size:13px;font-weight:600;
+    padding:8px 6px;border:1px solid var(--line);border-radius:8px;
+    background:#fff;
+  }
+  nav.jump a:active{transform:scale(.98);}
+
+  section.case{margin:0 0 40px;}
+  .case-head{
+    display:flex;align-items:baseline;gap:10px;
+    padding:14px 16px;border-radius:12px 12px 0 0;
+    color:#fff;
+  }
+  .case-head .num{
+    font-family:Georgia,serif;font-size:26px;font-weight:700;line-height:1;
+  }
+  .case-head h2{margin:0;font-size:20px;font-weight:700;}
+  .case-head .tag{
+    margin-left:auto;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+    background:rgba(255,255,255,.22);padding:4px 10px;border-radius:999px;font-weight:600;
+  }
+  .case.somalia .case-head{background:var(--somalia);}
+  .case.syria .case-head{background:var(--syria);}
+  .case-body{
+    border:1px solid var(--line);border-top:none;border-radius:0 0 12px 12px;
+    padding:6px 16px 16px;background:#fff;
+  }
+
+  .q{margin:20px 0 0;}
+  .q .qhead{
+    font-weight:700;font-size:16px;margin:0 0 8px;
+    padding-bottom:6px;border-bottom:1px solid var(--line);
+  }
+  .case.somalia .q .qhead{color:var(--somalia);}
+  .case.syria .q .qhead{color:var(--syria);}
+  .q p{margin:0 0 10px;}
+
+  /* Turkish block */
+  .tr{
+    background:var(--tr-bg);
+    border-left:3px solid var(--tr);
+    border-radius:0 8px 8px 0;
+    padding:10px 12px;margin:6px 0 4px;
+    font-size:15.5px;color:#33373d;
+  }
+  .tr .lbl{
+    display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--tr);font-weight:700;margin-bottom:4px;
+  }
+
+  /* key sentence */
+  .key{
+    background:var(--key-soft);
+    border:1px solid var(--key);
+    border-left:5px solid var(--key);
+    border-radius:8px;
+    padding:12px 14px;margin:14px 0;
+  }
+  .key .lbl{
+    display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--key);font-weight:700;margin-bottom:4px;
+  }
+  .key p{margin:0;font-weight:700;font-size:17px;color:#7a241b;}
+
+  /* essay */
+  .essay{
+    margin-top:22px;padding:16px;border-radius:10px;
+  }
+  .case.somalia .essay{background:var(--somalia-soft);}
+  .case.syria .essay{background:var(--syria-soft);}
+  .essay h3{
+    margin:0 0 10px;font-size:15px;font-weight:700;
+    text-transform:uppercase;letter-spacing:.08em;
+  }
+  .case.somalia .essay h3{color:var(--somalia);}
+  .case.syria .essay h3{color:var(--syria);}
+  .essay p{margin:0 0 10px;}
+  .essay p:last-child{margin-bottom:0;}
+
+  /* generic blocks (concepts, tips) */
+  section.block{margin:0 0 36px;}
+  section.block > h2{
+    font-family:Georgia,serif;font-size:23px;margin:0 0 4px;
+    padding-top:8px;border-top:2px solid var(--ink);padding-top:16px;
+  }
+  section.block > .sub{color:var(--muted);font-size:14px;margin:0 0 16px;}
+
+  .concept{
+    border:1px solid var(--line);border-radius:10px;
+    background:#fff;padding:12px 14px;margin:0 0 12px;
+  }
+  .concept h4{margin:0 0 6px;font-size:16px;font-weight:700;color:#2b3440;}
+  .concept .en{margin:0 0 8px;}
+  .concept .tr{margin:0;}
+
+  .callout{
+    background:#fff;border:1px solid var(--line);border-radius:10px;
+    padding:14px 16px;margin:0 0 14px;
+  }
+  .callout h4{margin:0 0 8px;font-size:15px;font-weight:700;}
+  .callout p{margin:0 0 8px;}
+  .pick{
+    background:#eef3ee;border:1px solid #c5d6c5;border-radius:8px;
+    padding:8px 12px;margin:6px 0;font-weight:600;font-size:15px;
+  }
+
+  .mem{
+    display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;
+  }
+  .mem .card{
+    flex:1 1 260px;border-radius:10px;padding:14px 16px;color:#fff;
+  }
+  .mem .card.s1{background:var(--somalia);}
+  .mem .card.s2{background:var(--syria);}
+  .mem .card h4{margin:0 0 6px;font-size:16px;}
+  .mem .card p{margin:0;font-size:15px;line-height:1.5;}
+
+  .decision{
+    border:2px solid var(--ink);border-radius:10px;
+    padding:14px 16px;margin-top:18px;background:#fff;
+    font-weight:600;
+  }
+  .decision .lbl{
+    display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:6px;
+  }
+
+  footer{
+    text-align:center;color:var(--muted);font-size:13px;
+    margin-top:40px;padding-top:18px;border-top:1px solid var(--line);
+  }
+  @media (max-width:480px){
+    body{font-size:16px;}
+    header.top h1{font-size:25px;}
+    nav.jump a{font-size:12px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <p class="eyebrow">Sınav Notları · Conflict Management</p>
+    <h1>Somalia &amp; Syria</h1>
+    <p class="note">Peacekeeping &amp; Mediation — tam not, hiçbir şey değiştirilmedi. Telefondan açıp ezberleyebilirsin.</p>
+  </header>
+
+  <nav class="jump">
+    <a href="#somalia">Somalia</a>
+    <a href="#syria">Syria</a>
+    <a href="#kavramlar">Kavramlar</a>
+    <a href="#secim">Soru Seçimi</a>
+    <a href="#ezber">En Kısa</a>
+  </nav>
+
+  <!-- ================= SOMALIA ================= -->
+  <section class="case somalia" id="somalia">
+    <div class="case-head">
+      <span class="num">1</span>
+      <h2>SOMALIA</h2>
+      <span class="tag">Peacekeeping</span>
+    </div>
+    <div class="case-body">
+
+      <div class="q">
+        <p class="qhead">Question 1: What happened and who were the main actors?</p>
+        <p>After Siad Barre left Somalia, the government collapsed. Civil war, famine and violence started. The UN sent UNOSOM to protect humanitarian aid and reduce violence. The main actors were Somali warlords, civilians, the UN, UNOSOM, UNITAF and the United States.</p>
+        <div class="tr"><span class="lbl">Türkçesi</span>Siad Barre ayrıldıktan sonra Somali hükümeti çöktü. İç savaş, kıtlık ve şiddet başladı. BM, insani yardımı korumak ve şiddeti azaltmak için UNOSOM’u gönderdi. Ana aktörler savaş ağaları, siviller, BM, UNOSOM, UNITAF ve ABD’ydi.</div>
+      </div>
+
+      <div class="q">
+        <p class="qhead">Question 2: What was the main problem?</p>
+        <p>The main problem was that Somalia had no working government and no real ceasefire. Different warlords controlled different areas. There was no real peace to keep.</p>
+        <div class="tr"><span class="lbl">Türkçesi</span>Temel problem çalışan bir hükümet ve gerçek bir ateşkes olmamasıydı. Farklı savaş ağaları farklı bölgeleri kontrol ediyordu. Korunabilecek gerçek bir barış yoktu.</div>
+      </div>
+
+      <div class="key">
+        <span class="lbl">En önemli cümle</span>
+        <p>There was no real peace to keep.</p>
+      </div>
+
+      <div class="q">
+        <p class="qhead">Question 3: Which conflict-management method was used?</p>
+        <p>First, traditional peacekeeping was used. UNOSOM tried to watch the ceasefire and protect humanitarian aid. Later, stronger military action and peace enforcement were used because the violence continued.</p>
+        <div class="tr"><span class="lbl">Türkçesi</span>Önce geleneksel peacekeeping kullanıldı. UNOSOM ateşkesi izlemeye ve yardımı korumaya çalıştı. Şiddet devam ettiği için daha sonra güçlü askerî müdahale ve peace enforcement kullanıldı.</div>
+      </div>
+
+      <div class="q">
+        <p class="qhead">Question 4: Was it successful or unsuccessful? Why?</p>
+        <p>The mission was mostly unsuccessful. There was no working government and no real ceasefire. International forces did not work well together. Traditional peacekeeping was not suitable for an active civil war.</p>
+        <div class="tr"><span class="lbl">Türkçesi</span>Misyon büyük ölçüde başarısızdı. Çalışan hükümet ve gerçek ateşkes yoktu. Uluslararası güçler birlikte iyi çalışamadı. Geleneksel peacekeeping devam eden bir iç savaş için uygun değildi.</div>
+      </div>
+
+      <div class="q">
+        <p class="qhead">Question 5: What could have been done differently?</p>
+        <p>The mission needed a clearer and stronger plan. International forces needed one command system. They should also have worked more closely with local people and acted earlier.</p>
+        <div class="tr"><span class="lbl">Türkçesi</span>Misyonun daha açık ve güçlü bir plana ihtiyacı vardı. Uluslararası güçler tek komuta sistemiyle çalışmalıydı. Yerel halkla daha fazla iş birliği yapılmalı ve daha erken müdahale edilmeliydi.</div>
+      </div>
+
+      <div class="essay">
+        <h3>Somalia için genel essay</h3>
+        <p>The Somalia case is an example of failed peacekeeping. After Siad Barre left the country, the government collapsed. Civil war, famine and violence followed. The UN sent UNOSOM to protect humanitarian aid and reduce violence. However, there was no working government or real ceasefire. There was no real peace to keep. International forces also had weak coordination. Traditional peacekeeping was not suitable for an active civil war. The mission needed a stronger plan, one command system and better cooperation with local people. In conclusion, peacekeeping cannot work well when there is no real peace.</p>
+        <div class="tr"><span class="lbl">Türkçesi</span>Somalia vakası, gerçek ateşkes ve işleyen devlet olmadan geleneksel peacekeeping yapılmasının zorluğunu gösteriyor.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= SYRIA ================= -->
+  <section class="case syria" id="syria">
+    <div class="case-head">
+      <span class="num">2</span>
+      <h2>SYRIA</h2>
+      <span class="tag">Mediation</span>
+    </div>
+    <div class="case-body">
+
+      <div class="q">
+        <p class="qhead">Question 1: What happened and who were the main actors?</p>
+        <p>During the Syrian Civil War, the Arab League and the UN tried to stop the fighting. They organized peace talks and ceasefires. The main actors were the Assad government, opposition groups, the UN, the Arab League, the United States, Russia, Iran and Saudi Arabia.</p>
+        <div class="tr"><span class="lbl">Türkçesi</span>Suriye İç Savaşı sırasında Arap Birliği ve BM çatışmaları durdurmaya çalıştı. Barış görüşmeleri ve ateşkesler düzenlediler. Ana aktörler Esad hükümeti, muhalif gruplar, BM, Arap Birliği, ABD, Rusya, İran ve Suudi Arabistan’dı.</div>
+      </div>
+
+      <div class="q">
+        <p class="qhead">Question 2: What was the main problem?</p>
+        <p>The main problem was that the sides were not ready to make peace. They did not trust each other. Both sides believed that they could win the war.</p>
+        <div class="tr"><span class="lbl">Türkçesi</span>Temel problem tarafların barış yapmaya hazır olmamasıydı. Birbirlerine güvenmiyorlardı. İki taraf da savaşı kazanabileceğini düşünüyordu.</div>
+      </div>
+
+      <div class="key">
+        <span class="lbl">En önemli cümle</span>
+        <p>The sides were not ready to make peace.</p>
+      </div>
+
+      <div class="q">
+        <p class="qhead">Question 3: Which conflict-management method was used?</p>
+        <p>Peacemaking and mediation were used. The UN and the Arab League acted as third parties. They tried to help the government and the opposition make an agreement.</p>
+        <div class="tr"><span class="lbl">Türkçesi</span>Peacemaking ve mediation kullanıldı. BM ve Arap Birliği üçüncü taraf olarak hareket etti. Hükümet ile muhalefetin anlaşmasına yardım etmeye çalıştılar.</div>
+      </div>
+
+      <div class="q">
+        <p class="qhead">Question 4: Was it successful or unsuccessful? Why?</p>
+        <p>The mediation was unsuccessful. The sides did not trust each other and did not want to compromise. The opposition was divided into many groups. Powerful countries also supported different sides.</p>
+        <div class="tr"><span class="lbl">Türkçesi</span>Arabuluculuk başarısızdı. Taraflar birbirine güvenmiyordu ve taviz vermek istemiyordu. Muhalefet birçok gruba bölünmüştü. Güçlü ülkeler de farklı tarafları destekliyordu.</div>
+      </div>
+
+      <div class="q">
+        <p class="qhead">Question 5: What could have been done differently?</p>
+        <p>All important actors should have joined the talks. The mediator should have been neutral. Powerful countries should have supported the same peace plan. The sides also needed to accept compromise.</p>
+        <div class="tr"><span class="lbl">Türkçesi</span>Tüm önemli aktörler görüşmelere katılmalıydı. Arabulucu tarafsız olmalıydı. Güçlü ülkeler aynı barış planını desteklemeliydi. Tarafların da taviz vermeyi kabul etmesi gerekiyordu.</div>
+      </div>
+
+      <div class="essay">
+        <h3>Syria için genel essay</h3>
+        <p>The Syrian case is an example of failed mediation. The Arab League and the UN tried to stop the war through peace talks and ceasefires. However, the sides were not ready to make peace. They believed that they could win the war. The government and the opposition did not trust each other. The opposition was also divided into many groups. In addition, powerful countries supported different sides. The process needed a neutral mediator, all important actors and stronger international support. In conclusion, mediation cannot succeed when the sides do not want to compromise.</p>
+        <div class="tr"><span class="lbl">Türkçesi</span>Suriye vakasında arabuluculuğun başarısızlığının temel sebepleri tarafların barışa hazır olmaması, güvensizlik, bölünmüş muhalefet ve farklı devletlerin farklı tarafları desteklemesiydi.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= KAVRAMLAR ================= -->
+  <section class="block" id="kavramlar">
+    <h2>Kavramları böyle ezberle</h2>
+    <p class="sub">5 temel kavram — İngilizce tanım + Türkçe</p>
+
+    <div class="concept">
+      <h4>Peacekeeping</h4>
+      <p class="en">Peacekeeping means protecting peace after the fighting stops.</p>
+      <p class="tr">Çatışma durduktan sonra barışı korumaktır.</p>
+    </div>
+
+    <div class="concept">
+      <h4>Peace enforcement</h4>
+      <p class="en">Peace enforcement means using military force to stop violence.</p>
+      <p class="tr">Şiddeti durdurmak için askerî güç kullanmaktır.</p>
+    </div>
+
+    <div class="concept">
+      <h4>Peacemaking</h4>
+      <p class="en">Peacemaking means helping the sides make a peace agreement.</p>
+      <p class="tr">Tarafların barış anlaşması yapmasına yardım etmektir.</p>
+    </div>
+
+    <div class="concept">
+      <h4>Mediation</h4>
+      <p class="en">Mediation means that a third party helps the sides make an agreement.</p>
+      <p class="tr">Üçüncü bir tarafın tarafların anlaşmasına yardım etmesidir.</p>
+    </div>
+
+    <div class="concept">
+      <h4>Peacebuilding</h4>
+      <p class="en">Peacebuilding means building long-term peace after a war.</p>
+      <p class="tr">Savaş sonrasında uzun süreli barış kurmaktır.</p>
+    </div>
+  </section>
+
+  <!-- ================= SORU SEÇİMİ ================= -->
+  <section class="block" id="secim">
+    <h2>Sınavda hangi iki soruyu seçmelisin?</h2>
+    <p class="sub">Strateji</p>
+
+    <div class="callout">
+      <h4>En kolay kombinasyon:</h4>
+      <div class="pick">Which conflict-management method was used?</div>
+      <div class="pick">Was it successful or unsuccessful? Why?</div>
+    </div>
+
+    <div class="callout">
+      <h4>Bunlar yoksa ikinci tercih:</h4>
+      <div class="pick">What was the main problem?</div>
+      <div class="pick">What could have been done differently?</div>
+    </div>
+  </section>
+
+  <!-- ================= EN KISA EZBER ================= -->
+  <section class="block" id="ezber">
+    <h2>En kısa ezber</h2>
+    <p class="sub">Tek bakışta hatırla</p>
+
+    <div class="mem">
+      <div class="card s1">
+        <h4>Somalia</h4>
+        <p>No government, no ceasefire, no real peace to keep, weak coordination.</p>
+      </div>
+      <div class="card s2">
+        <h4>Syria</h4>
+        <p>No trust, no compromise, divided opposition, powerful countries supported different sides.</p>
+      </div>
+    </div>
+
+    <div class="decision">
+      <span class="lbl">Kararım</span>
+      İki vakaya çalış. Somalia’yı birinci seçenek, Syria’yı ikinci seçenek yap. Tek vakaya çalışmak gereksiz şekilde riski yükseltir.
+    </div>
+  </section>
+
+  <footer>
+    Çatışma Yönetimi — Somalia &amp; Syria · Sınav çalışma notu
+  </footer>
+
+</div>
+</body>
+</html>
